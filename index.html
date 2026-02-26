@@ -1,46 +1,274 @@
-<!DOCTYPE html>
-<html>
+﻿<!DOCTYPE html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="$FLUTTER_BASE_HREF">
-
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Privacy Policy for the Sleep Monitor app.">
+  <title>Privacy Policy | Sleep Monitor</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1c2530;
+      --muted: #596778;
+      --line: #d8e0e8;
+      --accent: #1f6feb;
+    }
 
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="sleep_tracker">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+    * {
+      box-sizing: border-box;
+    }
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(140deg, #edf3fb 0%, #f7f9fc 48%, #eef7f2 100%);
+      line-height: 1.6;
+    }
 
-  <title>sleep_tracker</title>
-  <link rel="manifest" href="manifest.json">
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 16px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 22px rgba(15, 28, 45, 0.06);
+      overflow: hidden;
+    }
+
+    header {
+      padding: 28px 28px 22px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(120deg, #f7fbff 0%, #f9fbfd 100%);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    main {
+      padding: 28px;
+    }
+
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 21px;
+      color: #12345b;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+
+    h2:first-of-type {
+      margin-top: 0;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    ul {
+      margin: 8px 0 8px 24px;
+      padding: 0;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    .note {
+      background: #f5f9ff;
+      border: 1px solid #dbe7ff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #27446a;
+      margin-top: 12px;
+    }
+
+    .contact {
+      background: #f7faf6;
+      border: 1px solid #d7e5d4;
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    footer {
+      margin-top: 18px;
+      padding: 0 28px 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 26px;
+      }
+
+      main,
+      header,
+      footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div class="container">
+    <div class="card">
+      <header>
+        <h1>Privacy Policy</h1>
+        <p class="subtitle">Sleep Monitor (also referred to as "we", "our", or "us")</p>
+        <p class="subtitle"><strong>Last Updated:</strong> February 26, 2026</p>
+      </header>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
+      <main>
+        <h2>1. Scope</h2>
+        <p>
+          This Privacy Policy explains how Sleep Monitor handles information when you use our mobile
+          application and related services. We follow privacy-by-design principles, including data minimization,
+          transparency, and user control.
+        </p>
+
+        <h2>2. Information We Process</h2>
+        <p>Sleep Monitor is designed primarily for local use. Depending on how you use the app, we may process:</p>
+        <ul>
+          <li>Sleep session data you enter (start/end time, sleep quality, notes).</li>
+          <li>Derived metrics generated on your device (averages, trends, consistency scores).</li>
+          <li>Basic technical data needed by the operating system or app stores (for example, crash diagnostics handled by platform providers).</li>
+        </ul>
+        <p>
+          We do not require account registration for core features.
+        </p>
+
+        <h2>3. How We Use Information</h2>
+        <p>We use information only for legitimate app functions, including:</p>
+        <ul>
+          <li>Providing sleep tracking, statistics, and history features.</li>
+          <li>Saving your data locally and enabling import/export workflows.</li>
+          <li>Improving app stability and troubleshooting technical issues.</li>
+          <li>Complying with legal obligations when required.</li>
+        </ul>
+
+        <h2>4. Data Storage and Retention</h2>
+        <p>
+          Your sleep records are stored locally on your device by default.
+          We do not operate a user cloud account backend for this app version.
+        </p>
+        <ul>
+          <li>You can delete local records at any time using in-app data controls.</li>
+          <li>If you export data, you control where the exported copy is stored or shared.</li>
+          <li>Retention period depends on your actions unless legal retention is required.</li>
+        </ul>
+
+        <h2>5. Sharing and Disclosure</h2>
+        <p>We do not sell personal data.</p>
+        <p>We only disclose data in limited cases:</p>
+        <ul>
+          <li>At your direction (for example, when you export or share data).</li>
+          <li>To comply with law, regulation, legal process, or enforceable government request.</li>
+          <li>To protect rights, safety, and security of users, us, or others.</li>
+        </ul>
+
+        <h2>6. Legal Bases (Where Applicable)</h2>
+        <p>
+          If GDPR or similar laws apply, we process data based on one or more legal bases:
+          performance of a contract (app functionality), legitimate interests (security and reliability),
+          legal obligations, and consent where required.
+        </p>
+
+        <h2>7. Your Privacy Rights</h2>
+        <p>Depending on your location (such as EEA/UK or certain US states), you may have rights to:</p>
+        <ul>
+          <li>Access or request a copy of your data.</li>
+          <li>Delete data or restrict certain processing.</li>
+          <li>Correct inaccurate information you provide.</li>
+          <li>Receive data portability support where technically feasible.</li>
+          <li>Object to or limit certain processing in specific circumstances.</li>
+        </ul>
+        <p>
+          Because core data is stored locally, many controls can be exercised directly within the app.
+        </p>
+
+        <h2>8. Children's Privacy</h2>
+        <p>
+          Sleep Monitor is not directed to children under 13 (or the minimum age required by local law).
+          We do not knowingly collect personal data from children in violation of applicable law.
+          If you believe a child has provided personal data, contact us so we can take appropriate action.
+        </p>
+
+        <h2>9. Security</h2>
+        <p>
+          We implement reasonable technical and organizational measures designed to protect data.
+          No method of storage or transmission is 100% secure, but we continuously work to reduce risk.
+        </p>
+
+        <h2>10. International Data Considerations</h2>
+        <p>
+          As this app version stores core records locally, international transfers by us are limited.
+          Platform providers (such as app stores) may process limited technical data under their own policies.
+        </p>
+
+        <h2>11. Third-Party Platforms and Services</h2>
+        <p>
+          If you download the app via Apple App Store or Google Play, those platforms may independently
+          process data under their own terms and privacy notices.
+        </p>
+        <p>
+          Please review their policies:
+          <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a>
+          and
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+        </p>
+
+        <h2>12. Health and Medical Disclaimer</h2>
+        <p>
+          Sleep Monitor is a wellness and self-tracking tool. It does not provide medical diagnosis,
+          treatment advice, or emergency services. Consult a qualified healthcare professional for medical concerns.
+        </p>
+
+        <h2>13. Changes to This Policy</h2>
+        <p>
+          We may update this Privacy Policy to reflect legal, technical, or product changes.
+          The "Last Updated" date will be revised accordingly.
+        </p>
+
+        <h2>14. Contact Us</h2>
+        <div class="contact">
+          <p><strong>Privacy Contact:</strong> support@example.com</p>
+          <p><strong>Developer:</strong> Sleep Monitor Team</p>
+          <p><strong>Website:</strong> https://www.example.com</p>
+        </div>
+
+        <p class="note">
+          You should replace placeholder contact details with your official support email and website
+          before publishing.
+        </p>
+      </main>
+
+      <footer>
+        © 2026 Sleep Monitor. All rights reserved.
+      </footer>
+    </div>
+  </div>
 </body>
 </html>
