@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../providers/sleep_provider.dart';
-import '../utils/theme.dart';
+import '../models/sleep_session.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({Key? key}) : super(key: key);
@@ -11,21 +13,10 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  bool _isDarkTheme = true;
-  bool _notificationsEnabled = true;
-  bool _autoSaveEnabled = true;
-  String _selectedLanguage = 'English';
-  String _selectedDurationFormat = 'Hours & Minutes';
   double _sleepGoalHours = 8.0;
-
-  final List<String> _languages = ['English', 'Spanish', 'French', 'German', 'Japanese'];
-  final List<String> _durationFormats = ['Hours & Minutes', 'Decimal Hours', 'Minutes Only'];
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Settings'),
@@ -38,26 +29,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Theme Settings
-            _buildSectionHeader('Appearance', Icons.palette),
-            _buildThemeToggle(),
-            const SizedBox(height: 16),
-
             // Sleep Goals
             _buildSectionHeader('Sleep Goals', Icons.flag),
             _buildSleepGoalSlider(),
             const SizedBox(height: 16),
-
-            // Preferences
-            _buildSectionHeader('Preferences', Icons.settings),
-            _buildNotificationToggle(),
-            const SizedBox(height: 8),
-            _buildAutoSaveToggle(),
-            const SizedBox(height: 8),
-            _buildLanguageSelector(),
-            const SizedBox(height: 8),
-            _buildDurationFormatSelector(),
-            const SizedBox(height: 24),
 
             // Data Management
             _buildSectionHeader('Data Management', Icons.storage),
@@ -89,62 +64,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildThemeToggle() {
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  _isDarkTheme ? Icons.dark_mode : Icons.light_mode,
-                  color: _isDarkTheme ? Colors.blue : Colors.amber,
-                ),
-                const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Theme',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    Text(
-                      _isDarkTheme ? 'Dark Mode' : 'Light Mode',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            Switch(
-              value: _isDarkTheme,
-              onChanged: (value) {
-                setState(() {
-                  _isDarkTheme = value;
-                });
-                // In a real app, you would update the theme provider here
-                // Provider.of<ThemeProvider>(context, listen: false).toggleTheme();
-              },
-              activeColor: Colors.blue,
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -209,222 +128,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  Widget _buildNotificationToggle() {
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  Icons.notifications,
-                  color: _notificationsEnabled ? Colors.blue : Colors.grey,
-                ),
-                const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Notifications',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    Text(
-                      _notificationsEnabled ? 'Enabled' : 'Disabled',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            Switch(
-              value: _notificationsEnabled,
-              onChanged: (value) {
-                setState(() {
-                  _notificationsEnabled = value;
-                });
-              },
-              activeColor: Colors.blue,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAutoSaveToggle() {
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  Icons.save,
-                  color: _autoSaveEnabled ? Colors.green : Colors.grey,
-                ),
-                const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Auto-save',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    Text(
-                      _autoSaveEnabled ? 'Enabled' : 'Disabled',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            Switch(
-              value: _autoSaveEnabled,
-              onChanged: (value) {
-                setState(() {
-                  _autoSaveEnabled = value;
-                });
-              },
-              activeColor: Colors.green,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLanguageSelector() {
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.language, color: Colors.blue),
-                const SizedBox(width: 12),
-                Text(
-                  'Language',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
-              value: _selectedLanguage,
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.grey.shade300),
-                ),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-              ),
-              items: _languages.map((language) {
-                return DropdownMenuItem<String>(
-                  value: language,
-                  child: Text(language),
-                );
-              }).toList(),
-              onChanged: (value) {
-                if (value != null) {
-                  setState(() {
-                    _selectedLanguage = value;
-                  });
-                }
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildDurationFormatSelector() {
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.timer, color: Colors.blue),
-                const SizedBox(width: 12),
-                Text(
-                  'Duration Format',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
-              value: _selectedDurationFormat,
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.grey.shade300),
-                ),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-              ),
-              items: _durationFormats.map((format) {
-                return DropdownMenuItem<String>(
-                  value: format,
-                  child: Text(format),
-                );
-              }).toList(),
-              onChanged: (value) {
-                if (value != null) {
-                  setState(() {
-                    _selectedDurationFormat = value;
-                  });
-                }
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildDataManagementButtons() {
     final sleepProvider = Provider.of<SleepProvider>(context, listen: false);
 
@@ -443,7 +146,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _buildDataButton(
           icon: Icons.file_download,
           title: 'Export Data',
-          subtitle: 'Save sleep data as CSV',
+          subtitle: 'Copy sleep data as JSON',
           color: Colors.green,
           onTap: () {
             _exportData(sleepProvider);
@@ -552,7 +255,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Sleep Monitor',
+                        'WeSleep',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -573,17 +276,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 16),
             const Divider(height: 1),
             const SizedBox(height: 16),
-            _buildInfoRow('Developer', 'SleepTech Inc.'),
-            const SizedBox(height: 8),
-            _buildInfoRow('Contact', 'support@sleeptech.com'),
-            const SizedBox(height: 8),
-            _buildInfoRow('Website', 'www.sleeptech.com'),
-            const SizedBox(height: 8),
-            _buildInfoRow('Privacy Policy', 'View online'),
+            _buildInfoRow('Version', '1.0.0'),
             const SizedBox(height: 16),
             Center(
               child: Text(
-                '© 2024 Sleep Monitor. All rights reserved.',
+                '© 2025 WeSleep. All rights reserved.',
                 style: TextStyle(
                   fontSize: 12,
                   color: Colors.grey.shade500,
@@ -632,9 +329,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: const Text('Cancel'),
           ),
           TextButton(
-            onPressed: () {
-              // In a real app, you would call sleepProvider.clearAllSessions()
-              // sleepProvider.clearAllSessions();
+            onPressed: () async {
+              await sleepProvider.clearAllSessions();
               Navigator.pop(context);
               _showSnackBar('All sleep data has been cleared');
             },
@@ -649,13 +345,58 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   void _exportData(SleepProvider sleepProvider) {
-    // In a real app, you would implement data export logic
-    _showSnackBar('Data export started. Check your downloads folder.');
+    final jsonStr = sleepProvider.exportSessionsAsJson();
+    Clipboard.setData(ClipboardData(text: jsonStr));
+    _showSnackBar(
+      sleepProvider.hasData
+          ? 'Data copied to clipboard (${sleepProvider.sessions.length} records)'
+          : 'No data to export',
+    );
   }
 
   void _importData(SleepProvider sleepProvider) {
-    // In a real app, you would implement data import logic
-    _showSnackBar('Please select a CSV file to import sleep data.');
+    final controller = TextEditingController();
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Import Data'),
+        content: TextField(
+          controller: controller,
+          maxLines: 6,
+          decoration: const InputDecoration(
+            hintText: 'Paste JSON data here...',
+            border: OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () async {
+              final text = controller.text.trim();
+              if (text.isEmpty) {
+                _showSnackBar('Please paste JSON data first');
+                return;
+              }
+              try {
+                final List<dynamic> list = json.decode(text);
+                final sessions = list
+                    .map((m) => SleepSession.fromMap(Map<String, dynamic>.from(m)))
+                    .toList();
+                await sleepProvider.importSessions(sessions);
+                Navigator.pop(context);
+                _showSnackBar('Imported ${sessions.length} records');
+              } catch (e) {
+                _showSnackBar('Invalid JSON format');
+              }
+            },
+            child: const Text('Import'),
+          ),
+        ],
+      ),
+    );
   }
 
   void _showSnackBar(String message) {

@@ -1,4 +1,4 @@
-name: Testapp
+name: wesleep
 description: A sleep monitoring application with tracking, statistics, and visualization.
 publish_to: 'none'
 version: 1.0.0+1

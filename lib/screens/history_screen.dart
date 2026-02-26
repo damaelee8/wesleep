@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../providers/sleep_provider.dart';
@@ -149,14 +151,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
     if (selectedSessions.isEmpty) return;
 
     final exportData = selectedSessions.map((session) => session.toMap()).toList();
-    final jsonString = '${exportData.length} sessions selected for export.\n\n'
-        'Copy the following data:\n\n'
-        '${exportData.toString()}';
+    final jsonString = json.encode(exportData);
 
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Export Data'),
+        title: Text('Export ${selectedSessions.length} Session(s)'),
         content: SingleChildScrollView(
           child: SelectableText(jsonString),
         ),
@@ -167,11 +167,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
           ),
           TextButton(
             onPressed: () {
-              // In a real app, this would copy to clipboard or share
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Data ready for export')),
-              );
+              Clipboard.setData(ClipboardData(text: jsonString));
               Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Copied to clipboard')),
+              );
             },
             child: const Text('Copy'),
           ),
@@ -649,31 +649,80 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 
   Future<void> _editSession(BuildContext context, SleepSession session) async {
-    // In a real app, this would navigate to an edit screen
-    // For now, show a dialog with edit options
-    showDialog(
+    final notesController = TextEditingController(text: session.notes ?? '');
+    SleepQuality selectedQuality = session.quality;
+
+    final result = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Edit Session'),
-        content: const Text('Edit functionality would be implemented here.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('Edit Session'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${DateFormat('MMM d, yyyy HH:mm').format(session.startTime)} - '
+                '${DateFormat('HH:mm').format(session.endTime)}',
+                style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
+              ),
+              const SizedBox(height: 16),
+              const Text('Quality', style: TextStyle(fontWeight: FontWeight.w500)),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<SleepQuality>(
+                value: selectedQuality,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                ),
+                items: SleepQuality.values.map((q) => DropdownMenuItem(
+                  value: q,
+                  child: Text(q.label),
+                )).toList(),
+                onChanged: (v) {
+                  if (v != null) setDialogState(() => selectedQuality = v);
+                },
+              ),
+              const SizedBox(height: 16),
+              const Text('Notes', style: TextStyle(fontWeight: FontWeight.w500)),
+              const SizedBox(height: 8),
+              TextField(
+                controller: notesController,
+                maxLines: 3,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  hintText: 'Add notes...',
+                ),
+              ),
+            ],
           ),
-          TextButton(
-            onPressed: () {
-              // Save changes
-              Navigator.pop(context);
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Session updated')),
-              );
-            },
-            child: const Text('Save'),
-          ),
-        ],
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Save'),
+            ),
+          ],
+        ),
       ),
     );
+
+    if (result == true && context.mounted) {
+      final provider = Provider.of<SleepProvider>(context, listen: false);
+      await provider.updateSession(
+        session.id,
+        quality: selectedQuality,
+        notes: notesController.text.trim().isEmpty ? null : notesController.text.trim(),
+      );
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Session updated')),
+        );
+      }
+    }
   }
 
   Future<void> _deleteSession(BuildContext context, SleepSession session) async {

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:Testapp/providers/sleep_provider.dart';
-import 'package:Testapp/screens/dashboard_screen.dart';
-import 'package:Testapp/screens/tracker_screen.dart';
-import 'package:Testapp/screens/history_screen.dart';
-import 'package:Testapp/screens/settings_screen.dart';
-import 'package:Testapp/utils/theme.dart';
+import 'providers/sleep_provider.dart';
+import 'screens/dashboard_screen.dart';
+import 'screens/tracker_screen.dart';
+import 'screens/history_screen.dart';
+import 'screens/settings_screen.dart';
+import 'utils/theme.dart';
 
 void main() {
   runApp(const SleepMonitorApp());
@@ -19,7 +19,7 @@ class SleepMonitorApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (context) => SleepProvider(),
       child: MaterialApp(
-        title: 'Sleep Monitor',
+        title: 'WeSleep',
         theme: AppTheme.lightTheme(),
         darkTheme: AppTheme.darkTheme(),
         themeMode: ThemeMode.system,
